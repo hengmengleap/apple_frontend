@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LH Store - Accessories</title>
+    <link rel="icon" href="logo/Apple_logo_black.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Khmer:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            font-family: "Noto Sans Khmer", sans-serif;
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            font-size: 14.5px;
+            margin-left: 40px;
+        }
+
+        .navbar a {
+            position: relative;
+            display: block;
+            padding: 30px 10px;
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.633);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            width: 0;
+            height: 2px;
+            background-color: blue;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #0000ff;
+        }
+
+        .navbar a:hover::before {
+            width: 80%;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            width: 80%;
+            height: auto;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px auto 0;
+            background-color: white;
+            border-radius: 5px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 12px;
+        }
+
+        .topbar .logo img {
+            width: 150px;
+            display: block;
+        }
+
+        .topbar i {
+            font-size: 20px;
+        }
+
+        .lang-flags {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-flags img {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #333;
+            cursor: pointer;
+            padding: 6px 10px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: #0000ff;
+        }
+
+        .menu-toggle.active i::before {
+            content: "\F659";
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown>a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 14px 20px;
+            color: #444;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .dropdown-content a::before {
+            display: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(128, 128, 128, 0.304);
+            color: #0000ff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown i {
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .dropdown:hover i {
+            transform: rotate(180deg);
+        }
+
+        .search {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid grey;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search:focus {
+            outline: none;
+            border-color: #0000ff;
+            box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.15);
+        }
+
+        .search-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .contact {
+            width: 80%;
+            height: auto;
+            background-color: rgb(62, 59, 59);
+            margin: auto;
+            border-radius: 7px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 180px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .email {
+            color: white;
+            padding: 8px;
+        }
+
+        .media {
+            color: white;
+            padding: 8px;
+        }
+
+        .media i {
+            margin-right: 10px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .media i:hover {
+            color: #8ec5fc;
+            transform: scale(1.2);
+        }
+
+        .container-acess {
+            width: 80%;
+            margin: 80px auto;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .acess-left {
+            width: 12%;
+            position: sticky;
+            top: 120px;
+            min-width: 120px;
+        }
+
+        .acess-right {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .acess-right-cards {
+            width: calc(25% - 15px);
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+
+        .acess-right-cards:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .acess-right-cards img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .acess-right-cards:hover img {
+            transform: scale(1.05);
+        }
+
+        .acess-right-text {
+            padding: 15px;
+        }
+
+        .acess-right-text h5 {
+            font-weight: bold;
+            color: black;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .acess-right-text button {
+            border: none;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background-color: blue;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        .acess-right-text button:hover {
+            background-color: rgb(138, 138, 247);
+        }
+
+        .acess-left a {
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .acess-left a:hover {
+            color: #0000ff;
+        }
+
+        .acess-left h2 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: red !important;
+        }
+
+        footer {
+            width: 100%;
+            height: auto;
+            background-color: #383e45;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .footer_infor {
+            width: 19%;
+            height: auto;
+            color: white;
+            padding: 20px;
+            min-width: 200px;
+        }
+
+        .footer_infor h5 {
+            margin-bottom: 30px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .footer_infor img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer_infor i {
+            font-size: 25px;
+            margin-bottom: 20px;
+            margin-right: 10px;
+            transition: color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .footer_infor i:hover {
+            color: #8ec5fc;
+            transform: scale(1.15);
+        }
+
+        /* ========== TABLET (481px – 1279px) ========== */
+        @media (min-width: 481px) and (max-width: 1279px) {
+
+            .topbar {
+                width: 94%;
+                margin: 12px auto 0;
+                padding: 10px 14px;
+                gap: 12px;
+            }
+
+            .topbar .logo img {
+                width: 120px;
+            }
+
+            .navbar {
+                margin-left: 0;
+                gap: 0;
+                font-size: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+                order: 3;
+                width: 100%;
+                padding: 6px 0;
+            }
+
+            .navbar a {
+                padding: 12px 8px;
+            }
+
+            .search-type {
+                margin-left: 0;
+            }
+
+            .search {
+                max-width: 150px;
+                font-size: 14px;
+            }
+
+            .lang-flags {
+                gap: 10px;
+            }
+
+            .contact {
+                width: 94%;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin-bottom: 80px;
+                gap: 8px;
+            }
+
+            h1[style*="font-size: 60px"] {
+                font-size: 38px !important;
+            }
+
+            p[style*="font-size: 20px"] {
+                font-size: 17px !important;
+            }
+
+            .container-acess {
+                width: 94%;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .acess-left {
+                width: 100%;
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .acess-left h2 {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .acess-right-cards {
+                width: calc(50% - 10px);
+            }
+
+            footer {
+                gap: 15px;
+                padding: 30px 15px;
+            }
+
+            .footer_infor {
+                width: 45%;
+                min-width: 240px;
+            }
+        }
+
+        /* ========== MOBILE (max-width: 480px) ========== */
+        @media (max-width: 480px) {
+
+            .topbar {
+                width: 96%;
+                margin: 8px auto 0;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 14px;
+                gap: 12px;
+                border-radius: 8px;
+                position: relative;
+            }
+
+            .topbar .logo img {
+                width: 120px;
+            }
+
+            .menu-toggle {
+                display: block;
+                order: 2;
+            }
+
+            .navbar {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin: 0;
+                order: 5;
+                background: #fff;
+                border-radius: 10px;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+                overflow: hidden;
+            }
+
+            .navbar.show {
+                display: flex;
+            }
+
+            .navbar a {
+                padding: 14px 18px;
+                width: 100%;
+                text-align: left;
+                border-bottom: 1px solid #f0f0f0;
+                font-size: 15px;
+            }
+
+            .navbar a::before {
+                display: none;
+            }
+
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-content {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                min-width: 100%;
+                background: #f8f9fa;
+                border-radius: 0;
+            }
+
+            .dropdown-content a {
+                padding: 12px 28px;
+                font-size: 14px;
+                color: #555;
+            }
+
+            .dropdown i {
+                margin-left: auto;
+            }
+
+            .lang-flags {
+                order: 3;
+                gap: 12px;
+            }
+
+            .lang-flags img {
+                width: 26px;
+                height: 17px;
+            }
+
+            .search-type {
+                order: 4;
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .search {
+                width: 100%;
+                max-width: 100%;
+                padding: 9px 14px;
+                font-size: 15px;
+            }
+
+            .topbar i {
+                font-size: 18px;
+            }
+
+            .contact {
+                width: 96%;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin-bottom: 50px;
+                padding: 12px;
+                font-size: 14px;
+                gap: 8px;
+            }
+
+            .media i {
+                margin: 0 8px;
+            }
+
+            h1[style*="font-size: 60px"] {
+                font-size: 26px !important;
+                line-height: 1.3;
+                padding: 0 10px;
+            }
+
+            p[style*="font-size: 20px"] {
+                font-size: 15px !important;
+                padding: 0 12px;
+            }
+
+            .container-acess {
+                width: 96%;
+                flex-direction: column;
+                gap: 20px;
+                margin: 40px auto;
+            }
+
+            .acess-left {
+                width: 100%;
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .acess-left h2 {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+
+            .acess-right-cards {
+                width: 100%;
+                max-width: 340px;
+                margin: 0 auto;
+            }
+
+            .acess-right {
+                justify-content: center;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 15px;
+                gap: 10px;
+            }
+
+            .footer_infor {
+                width: 100%;
+                max-width: 340px;
+                text-align: center;
+                padding: 15px 10px;
+            }
+
+            .footer_infor h5 {
+                margin-top: 15px;
+                margin-bottom: 15px;
+            }
+
+            .footer_infor img {
+                width: 130px;
+            }
+
+            .footer_infor h2 {
+                font-size: 24px !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1[style*="font-size: 60px"] {
+                font-size: 22px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+
+        <div class="logo">
+            <img src="logo/logo 2.png" alt="LH Store">
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="navbar" id="navbarMenu">
+            <a href="index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="mac.html">Mac <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">MacBook Air</a>
+                    <a href="">MacBook Pro</a>
+                    <a href="">iMac</a>
+                    <a href="">Mac Mini</a>
+                    <a href="">Mac Studio</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPad.html">iPad <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPad Pro</a>
+                    <a href="">iPad Air</a>
+                    <a href="">iPad Mini</a>
+                    <a href="">iPad 11</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPhone.html">iPhone <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPhone 17 Pro</a>
+                    <a href="">iPhone 17</a>
+                    <a href="">iPhone 17e</a>
+                    <a href="">iPhone Accessories</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="watch.html">Watch <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">Apple Watch Ultra</a>
+                    <a href="">Series 11</a>
+                    <a href="">SE</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="acess.html">Accessories</a>
+            </div>
+            <a href="contact.html">Contact</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="lang-flags">
+            <a href="acess-kh.html"><img src="images.png" alt="KH"></a>
+            <a href="acess.html"><img src="images (1).png" alt="EN"></a>
+        </div>
+
+        <div class="search-type">
+            <i class="bi bi-search"></i>
+            <input class="search" type="search" placeholder="Search LH Store">
+        </div>
+    </div>
+
+    <div class="contact">
+        <div class="email">
+            <i class="bi bi-envelope"></i>
+            <span class="text"> Contact us at mengleap662@gmail.com</span>
+        </div>
+        <div class="media">
+            <span class="text">Follow us on </span>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-telegram"></i>
+            <i class="bi bi-tiktok"></i>
+        </div>
+    </div>
+
+    <div data-aos="flip-left" align="center">
+        <button
+            style="border: none; color: white; margin-bottom: 10px; font-weight: bold; padding: 8px; border-radius: 15px;background-image: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);">Apple
+            Accessories
+        </button>
+    </div>
+
+    <div data-aos="zoom-out-left" id="bag">
+        <div align="center">
+            <p style="font-size: 20px;font-weight: bold;color: rgba(128, 128, 128, 0.44);">If you can dream it, Mac can
+                do it.</p>
+            <h1 style="font-size: 60px;font-weight: bold;color: rgba(128, 128, 128, 0.44);">Find the right <span
+                    style="color: rgba(0, 0, 255, 0.633);">Acessories</span> Display for you.</h1>
+        </div>
+    </div>
+
+    <div class="container-acess">
+        <div class="acess-left">
+            <h2>Menu</h2>
+            <a href="#bag"><p>Bags</p></a>
+            <a href="#cable"><p>Cables</p></a>
+            <a href="#cases"><p>Cases</p></a>
+            <a href="#powerBanks"><p>Power Banks</p></a>
+            <a href="#speakers"><p>Speakers</p></a>
+        </div>
+
+        <div class="acess-right">
+
+            <!-- Cables -->
+            <div class="acess-right-cards" id="cable">
+                <img src="cable/choetech-60w-usb-c-to-usb-c-powersync-digital-cable-1-2m-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech 60W USB-C Cable</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/choetech-magleap-3in1-magnetic-wireless-charger-with-holder-15w-black-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech 3-in-1 Wireless Charger</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/Choetech-Nexgen-PD65W-Gan-Charger-With-Retrctable-Type-C-Cable-US-1A1C-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech Nexgen 65W GaN Charger</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/choetech-powix-pd30w-wall-charger-uk-1a1c-usb-c-cable-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech Powix 30W Charger</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/choetech-travel-3-in-1-magnetic-wireless-charger-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech 3-in-1 Travel Charger</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/choetech-worldgo-pd45w-traveling-charger-2a3c3ac-black-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech WorldGo 45W Charger</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/devia-lite1-tripod-stand-phone-selfie-stick-f01-black-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia Lite1 Selfie Stick</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="cable/devia-pro1-foldable-wireless-keyboard-el193-black-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia Pro1 Wireless Keyboard</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <!-- Cases -->
+            <div class="acess-right-cards" id="cases">
+                <img src="case/apple-iphone-17-clear-case-with-magsafe-5-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>iPhone 17 Clear MagSafe Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia-full-screen-entire-view-tempered-glass-iphone-16-1-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 16 Tempered Glass</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone-17-pro-max-glimmer-series-magnetic-case-pc-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 Pro Max Glimmer Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone-17-pro-pure-clear-series-shockproof-case-clear-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 Pro Clear Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone-17-pro-pure-clear-series-shockproof-case-clear-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 Pro Shockproof Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone-17-pro-van-series-crystal-diamond-hardness-tempered-glass-1-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 Pro Tempered Glass</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone17-pro-glimmer-magnetic-case-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 Pro Glimmer Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/devia_iphone17-van-series-ar-hd-tempered-glass-with-assist-tool-black-6-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia iPhone 17 AR HD Glass</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/machino_iphone-air-360-guard-againt-len-glass-2-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Machino iPhone Air 360 Guard</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="case/machino_iphone-air-mechanic-case-5-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Machino iPhone Air Mechanic Case</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <!-- Power Banks -->
+            <div class="acess-right-cards" id="powerBanks">
+                <img src="powerBanks/choetech-10000mah-led-display-power-bank-for-mobile-and-apple-watch-5-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech 10,000mAh Power Bank</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="powerBanks/Choetech-10000Mah-magnetic-Power-Bank-3C-Certified-15W-3In1-PD22.5W-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech 3-in-1 Magnetic Power Bank</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="powerBanks/Choetech-Powerleap-Power-Bank-Pd22.5W-10000Mah-1C-2A_-Digital-Display-ione-cambodia-3.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Choetech PowerLeap 10,000mAh</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="powerBanks/devia-smart-series-22-5w-full-compatible-power-bank-with-display-10000mah-ione-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Devia Smart Power Bank</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <!-- Speakers -->
+            <div class="acess-right-cards" id="speakers">
+                <img src="headphones/beats-pill-wireless-bluetooth-speaker-statement-9-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Beats Pill Bluetooth Speaker</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/bose-portable-home-speaker-7-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Bose Portable Home Speaker</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/bose-soundlink-color-bluetooth-speaker-ii-7-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Bose SoundLink Color II</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/bose-soundlink-flex-ii-bluetooth-speaker-7-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Bose SoundLink Flex III</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/bose-soundlink-max-portable-speaker-7-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Bose SoundLink Max Speaker</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/harman-kardon-luna-9-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>Harman Kardon Luna</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-clip-5-2-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL Clip 5</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-clip-4-11-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL Clip 4</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-go-4-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL Go 4</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-party-box-encore-essential-4-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL PartyBox Encore Essential</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-party-box-on-the-go-10-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL PartyBox On-The-Go</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+            <div class="acess-right-cards">
+                <img src="headphones/jbl-tune-buds-2-6-cambodia.png" alt="">
+                <div class="acess-right-text">
+                    <h5>JBL Tune Buds 2</h5>
+                    <h5>Price : <span class="price">$39</span></h5>
+                    <button>Buy Now</button> <button style="margin-left: 10px;">Learn more</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="about">
+        <div class="footer_infor">
+            <div data-aos="fade-right">
+                <img src="logo/Logo.png" alt="LH Store">
+            </div>
+            <p>LH | Apple Authorized Reseller in Cambodia
+                iOne is Cambodia’s largest Apple Authorized Reseller with premium high-traffic stores in AEON Mall Phnom
+                Penh and AEON Mall Sen Sok. We are proudly serving our customers in Cambodia since 2006. Technical
+                support is available at our Apple Service Provider in the iOne HQ Building.</p>
+            <h2 style="color: grey;font-size: 35px;font-weight: bold;">+30 Year of experiences</h2>
+        </div>
+        <div class="footer_infor">
+            <h5>Apple Products</h5>
+            <div><i class="fa-solid fa-laptop"></i> Mac</div>
+            <div><i class="fa-solid fa-tablet-screen-button"></i> iPad</div>
+            <div><i class="fa-solid fa-headphones"></i> Watch</div>
+            <div><i class="fa-brands fa-apple"></i> iPhone</div>
+        </div>
+        <div class="footer_infor">
+            <h5>Our Services</h5>
+            <div><i class="fa-solid fa-gear"></i> Service Center</div>
+            <div><i class="fa-regular fa-money-bill-1"></i> Trade-In</div>
+            <div><i class="fa-solid fa-comments-dollar"></i> Easy Payment</div>
+            <div><i class="fa-solid fa-shield-halved"></i> Device Protection Plan</div>
+            <div><i class="fa-solid fa-briefcase"></i> Workshops</div>
+        </div>
+        <div class="footer_infor">
+            <h5>Get in Touch</h5>
+            <div><i class="fa-solid fa-location-dot"></i> LH Aeon2</div>
+            <div><i class="fa-solid fa-phone"></i> 010 40 4344</div>
+            <div><i class="fa-solid fa-location-dot"></i> LH Sen Sok</div>
+            <div><i class="fa-solid fa-phone"></i> 098 434 044</div>
+            <div><i class="fa-solid fa-location-dot"></i> LH Service Center</div>
+            <div><i class="fa-solid fa-phone"></i> 015 404 344</div>
+            <div><i class="fa-regular fa-envelope"></i> mengleap662@gmail.com</div>
+            <div>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-tiktok"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        menuToggle.addEventListener('click', function () {
+            navbarMenu.classList.toggle('show');
+            menuToggle.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!menuToggle.contains(e.target) && !navbarMenu.contains(e.target)) {
+                navbarMenu.classList.remove('show');
+                menuToggle.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

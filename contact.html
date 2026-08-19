@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LH Store</title>
+    <link rel="icon" href="logo/Apple_logo_black.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Khmer:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            font-family: "Noto Sans Khmer", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            font-size: 14.5px;
+            margin-left: 40px;
+        }
+
+        .navbar a {
+            position: relative;
+            display: block;
+            padding: 30px 10px;
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.633);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        /* Hover line */
+        .navbar a::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            width: 0;
+            height: 2px;
+            background-color: blue;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #0000ff;
+        }
+
+        .navbar a:hover::before {
+            width: 80%;
+        }
+
+        .topbar img {
+            width: 150px;
+            margin-left: 0;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            width: 80%;
+            height: auto;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px auto 0;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .topbar i {
+            font-size: 20px;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown>a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 14px 20px;
+            color: #444;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .dropdown-content a::before {
+            display: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(128, 128, 128, 0.25);
+            color: #0000ff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown i {
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .dropdown:hover i {
+            transform: rotate(180deg);
+        }
+
+        .search {
+            padding: 5px;
+            border-radius: 7px;
+            border: 1px solid grey;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search:focus {
+            outline: none;
+            border-color: #0000ff;
+            box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.15);
+        }
+
+        .search-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        footer {
+            width: 100%;
+            height: auto;
+            background-color: #383e45;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .footer_infor {
+            width: 19%;
+            height: auto;
+            color: white;
+            padding: 20px;
+        }
+
+        .footer_infor h5 {
+            margin-bottom: 30px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .footer_infor img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer_infor i {
+            font-size: 25px;
+            margin-bottom: 20px;
+            margin-right: 10px;
+            transition: color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .footer_infor i:hover {
+            color: #8ec5fc;
+            transform: scale(1.15);
+        }
+
+        /* Bottom installment button */
+        .installment-btn {
+            border: none;
+            background-color: grey;
+            color: white;
+            padding: 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.25s, box-shadow 0.3s;
+        }
+
+        .installment-btn:hover {
+            background-color: #0000ff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 255, 0.3);
+        }
+
+        .bodysss {
+            width: 80%;
+            height: auto;
+            background-color: #0000ff;
+            margin: auto;
+        }
+
+        .me {
+            width: 50%;
+            height: auto;
+            background-color: aqua;
+        }
+
+        .teacher {
+            width: 50%;
+            height: auto;
+            background-color: aquamarine;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+
+            gap: 30px;
+
+
+        }
+
+        .box {
+            width: 500px;
+            height: 630px;
+            background-color: rgba(0, 0, 0, 0.022);
+            border: 1px solid rgba(255, 255, 255, 0.234);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .box:hover {
+            transform: scale(1.03);
+            border: 1px solid rgb(24, 198, 44);
+        }
+
+
+        .imgme {
+            width: 50%;
+            border-radius: 20px;
+            border: 1px solid white;
+            transition: all 0.3s;
+        }
+
+        .container img:hover {
+            width: 80%;
+            transform: scale(1.01);
+        }
+
+        p {
+            font-family: Malam Poek;
+        }
+
+        .profile-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 60px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            width: 420px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.35s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: #18c62c;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #f0f0f0;
+            margin: 30px auto 15px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            padding: 10px 35px 30px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .info-label {
+            width: 110px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-value {
+            color: #222;
+            flex: 1;
+        }
+
+        .qr-codes {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            padding: 0 20px 30px;
+        }
+
+        .qr-codes img {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            object-fit: cover;
+        }
+
+        /* Teacher card special */
+        .teacher-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+        }
+
+        .teacher-card .profile-img {
+            margin-top: 50px;
+        }
+
+        .teacher-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 25px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="logo">
+            <img src="logo/logo 2.png" alt="">
+        </div>
+
+        <div class="navbar">
+            <a href="index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="mac.html">Mac <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">MacBook Air</a>
+                    <a href="">MacBook Pro</a>
+                    <a href="">iMac</a>
+                    <a href="">Mac Mini</a>
+                    <a href="">Mac Studio</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPad.html">iPad <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPad Pro</a>
+                    <a href="">iPad Air</a>
+                    <a href="">iPad Mini</a>
+                    <a href="">iPad 11</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPhone.html">iPhone <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPhone 17 Pro</a>
+                    <a href="">iPhone 17</a>
+                    <a href="">iPhone 17e</a>
+                    <a href="">iPhone Accessories</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="watch.html">Watch <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">Apple Watch Ultra</a>
+                    <a href="">Series 11</a>
+                    <a href="">SE</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="acess.html">Accessories</a>
+                <div class="dropdown-content">
+
+                </div>
+            </div>
+            <a href="contact.html">Contact</a>
+            <a href="#about">About</a>
+        </div>
+        <a href="home-kh.html"> <img src="images.png" alt="" style="width: 30px;height: 20px; margin-left: 30px;"></a>
+        <a href="index.html"><img src="images (1).png" alt="" style="width: 30px;height: 20px; margin-left: 20px;"></a>
+        <div class="search-type">
+            <i class="bi bi-search"></i>
+            <input class="search" type="search" placeholder="Search LH Store">
+        </div>
+    </div>
+    <div class="profile-section">
+
+        <div class="profile-card" data-aos="fade-up" data-aos-duration="700">
+            <img src="contact/photo_2026-08-19_07-21-40.jpg" alt="Heng Mengleap" class="profile-img">
+
+            <div class="profile-info">
+                <div class="info-row">
+                    <div class="info-label">Name:</div>
+                    <div class="info-value">Heng Mengleap</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Group:</div>
+                    <div class="info-value">SX11</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Promotion:</div>
+                    <div class="info-value">24</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Subject:</div>
+                    <div class="info-value">Web I</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Project:</div>
+                    <div class="info-value">Final Year 1</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Email:</div>
+                    <div class="info-value">mengleap662@gmail.com</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Phone:</div>
+                    <div class="info-value">(+855) 010 404 344</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Address:</div>
+                    <div class="info-value">Phnom Penh</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Teacher Card -->
+        <div class="profile-card teacher-card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="150">
+            <img src="photo_2026-08-19_10-11-19.jpg" alt="Teacher" class="profile-img">
+            <div class="teacher-name">
+                Teacher: <span>Ry Visan</span>
+                <div class="info-row">
+                    <div class="info-label">Address:</div>
+                    <div class="info-value">Phnom Penh</div>
+
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Subject:</div>
+                    <div class="info-value">Web I</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Year:</div>
+                    <div class="info-value">2025-2026
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+     
+
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+            AOS.init();
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
+</body>
+
+</html>

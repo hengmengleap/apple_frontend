@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LH Store</title>
+    <link rel="icon" href="logo/Apple_logo_black.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            font-family: "Noto Sans Khmer", sans-serif;
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            font-size: 14.5px;
+            margin-left: 40px;
+        }
+
+        .navbar a {
+            position: relative;
+            display: block;
+            padding: 30px 10px;
+            text-decoration: none;
+            color: rgba(0, 0, 0, 0.633);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            width: 0;
+            height: 2px;
+            background-color: blue;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #0000ff;
+        }
+
+        .navbar a:hover::before {
+            width: 80%;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            width: 80%;
+            height: auto;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px auto 0;
+            background-color: white;
+            border-radius: 5px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 12px;
+        }
+
+        .topbar .logo img {
+            width: 150px;
+            display: block;
+        }
+
+        .topbar i {
+            font-size: 20px;
+        }
+
+        .lang-flags {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-flags img {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #333;
+            cursor: pointer;
+            padding: 6px 10px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: #0000ff;
+        }
+
+        .menu-toggle.active i::before {
+            content: "\F659";
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown>a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 14px 20px;
+            color: #444;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .dropdown-content a::before {
+            display: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(128, 128, 128, 0.25);
+            color: #0000ff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown i {
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .dropdown:hover i {
+            transform: rotate(180deg);
+        }
+
+        .search {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid grey;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search:focus {
+            outline: none;
+            border-color: #0000ff;
+            box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.15);
+        }
+
+        .search-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .contact {
+            width: 80%;
+            height: auto;
+            background-color: rgb(62, 59, 59);
+            margin: auto;
+            border-radius: 7px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .email {
+            color: white;
+            padding: 8px;
+        }
+
+        .media {
+            color: white;
+            padding: 8px;
+        }
+
+        .media i {
+            margin-right: 10px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .media i:hover {
+            color: #8ec5fc;
+            transform: scale(1.2);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: black;
+            border-radius: 50%;
+            padding: 18px;
+            background-size: 55%;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-control-prev:hover .carousel-control-prev-icon,
+        .carousel-control-next:hover .carousel-control-next-icon {
+            background-color: #0000ff;
+        }
+
+        .containerr {
+            width: 80%;
+            margin: auto;
+            margin-top: 80px;
+        }
+
+        .main-card {
+            width: 84%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: auto;
+            margin-bottom: 150px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 20%;
+            min-width: 200px;
+            height: 280px;
+            background-color: white;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.06);
+        }
+
+        .card h6 {
+            margin-left: 20px;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin-left: 16px;
+            color: grey;
+        }
+
+        .card-end {
+            width: 100%;
+            height: auto;
+            background-color: rgba(128, 128, 128, 0.073);
+            padding: 11px;
+            display: flex;
+            justify-content: end;
+            transition: background-color 0.3s;
+        }
+
+        .card:hover .card-end {
+            background-color: rgba(0, 0, 255, 0.08);
+            color: #0000ff;
+        }
+
+        .card-2 {
+            width: 13%;
+            min-width: 140px;
+            height: 230px;
+            background-color: rgba(128, 128, 128, 0.09);
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .card-2:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+            background-color: rgba(0, 0, 255, 0.06);
+        }
+
+        .card-2 img {
+            width: 100%;
+            padding: 15px;
+            transition: transform 0.4s ease;
+        }
+
+        .card-2:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-3 {
+            width: 20%;
+            min-width: 200px;
+            height: 320px;
+            background-color: white;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+
+        .card-4 {
+            width: 20%;
+            min-width: 200px;
+            height: 280px;
+            background-color: white;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+
+        .card-3:hover,
+        .card-4:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .card-3 img,
+        .card-4 img {
+            width: 100%;
+            transform: scale(1.2);
+            transition: transform 0.4s ease;
+        }
+
+        .card-3:hover img,
+        .card-4:hover img {
+            transform: scale(1.28);
+        }
+
+        .text3,
+        .text4 {
+            width: 100%;
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .text3 h5,
+        .text4 h5 {
+            margin: 0;
+            font-weight: bold;
+            color: grey;
+            line-height: 1.4;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        .card-3:hover .text3 h5,
+        .card-4:hover .text4 h5 {
+            color: #0000ff;
+        }
+
+        .text3 i,
+        .text4 i,
+        .text4 h4 {
+            margin: 0;
+            font-size: 30px;
+            flex-shrink: 0;
+            color: grey;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .card-3:hover .text3 i,
+        .card-4:hover .text4 h4 {
+            color: #0000ff;
+            transform: translateX(5px);
+        }
+
+        .bi-arrow-right-short {
+            font-size: 35px;
+        }
+
+        .discover {
+            width: 80%;
+            margin: auto;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 170px;
+            flex-wrap: wrap;
+        }
+
+        .discover-left {
+            width: 45%;
+            height: auto;
+            position: sticky;
+            top: 120px;
+            padding: 20px;
+        }
+
+        .discover-right {
+            width: 45%;
+        }
+
+        .discover-left button {
+            border: none;
+            padding: 17px;
+            border-radius: 25px;
+            color: white;
+            background-color: rgba(128, 128, 128, 0.485);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.25s, box-shadow 0.3s;
+        }
+
+        .discover-left button:hover {
+            background-color: #0000ff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 255, 0.3);
+        }
+
+        .right-scroll {
+            height: auto;
+        }
+
+        .right-scroll-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+            flex-wrap: wrap;
+        }
+
+        .right-scroll-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .right-scroll-container img {
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.4s ease;
+        }
+
+        .right-scroll-container:hover img {
+            transform: scale(1.04);
+        }
+
+        .right-scroll-container .text {
+            flex: 1;
+            color: grey;
+            font-size: 18px;
+            min-width: 120px;
+        }
+
+        .right-scroll-container button {
+            margin-right: 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgba(128, 128, 128, 0.485);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.25s;
+            padding: 10px 14px;
+        }
+
+        .right-scroll-container button:hover {
+            background-color: #0000ff;
+            transform: scale(1.05);
+        }
+
+        .wave-text span {
+            padding: 7px;
+            display: inline-block;
+            font-size: 3rem;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        .wave-text span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .wave-text span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .wave-text span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .wave-text span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .wave-text span:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .install {
+            width: 80%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: auto;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .install-process {
+            width: 29%;
+            min-width: 200px;
+            height: auto;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .install-process:hover {
+            transform: translateY(-8px);
+        }
+
+        .circle-icon {
+            width: 110px;
+            height: 110px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 255, 0.319);
+            border-radius: 60px;
+            margin: 0 auto 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .install-process:hover .circle-icon {
+            background-color: rgba(0, 0, 255, 0.55);
+            transform: scale(1.08);
+        }
+
+        .circle-icon .bi {
+            font-size: 70px;
+            color: white;
+        }
+
+        footer {
+            width: 100%;
+            height: auto;
+            background-color: #383e45;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+        }
+
+        .footer_infor {
+            width: 19%;
+            min-width: 220px;
+            height: auto;
+            color: white;
+            padding: 20px;
+        }
+
+        .footer_infor h5 {
+            margin-bottom: 30px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .footer_infor img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer_infor i {
+            font-size: 25px;
+            margin-bottom: 20px;
+            margin-right: 10px;
+            transition: color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .footer_infor i:hover {
+            color: #8ec5fc;
+            transform: scale(1.15);
+        }
+
+        .installment-btn {
+            border: none;
+            background-color: grey;
+            color: white;
+            padding: 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.25s, box-shadow 0.3s;
+        }
+
+        .installment-btn:hover {
+            background-color: #0000ff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 255, 0.3);
+        }
+
+        /* ========== TABLET (481px – 1279px) ========== */
+        @media (min-width: 481px) and (max-width: 1279px) {
+            .topbar {
+                width: 92%;
+                margin: 15px auto 0;
+                padding: 10px 12px;
+            }
+
+            .navbar {
+                margin-left: 0;
+                gap: 2px;
+                font-size: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .navbar a {
+                padding: 18px 8px;
+            }
+
+            .topbar .logo img {
+                width: 120px;
+            }
+
+            .search-type {
+                margin-left: 10px;
+            }
+
+            .search {
+                max-width: 140px;
+            }
+
+            .contact {
+                width: 92%;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .containerr {
+                width: 92%;
+                margin-top: 40px;
+            }
+
+            .main-card {
+                width: 95%;
+                gap: 15px;
+                margin-bottom: 80px;
+            }
+
+            .card,
+            .card-3,
+            .card-4 {
+                width: 45%;
+                min-width: 220px;
+                height: auto;
+                min-height: 280px;
+            }
+
+            .card-2 {
+                width: 30%;
+                min-width: 150px;
+                height: auto;
+                min-height: 200px;
+            }
+
+            .wave-text span {
+                font-size: 2.2rem;
+                padding: 4px;
+            }
+
+            .discover {
+                width: 92%;
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 100px;
+            }
+
+            .discover-left,
+            .discover-right {
+                width: 100%;
+            }
+
+            .discover-left {
+                position: static;
+                text-align: center;
+            }
+
+            .discover-left h2 {
+                font-size: 36px !important;
+            }
+
+            .right-scroll-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .right-scroll-container img {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .install {
+                width: 92%;
+                gap: 30px;
+            }
+
+            .install-process {
+                width: 45%;
+                min-width: 180px;
+            }
+
+            .circle-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            .circle-icon .bi {
+                font-size: 50px;
+            }
+
+            footer {
+                gap: 15px;
+                padding: 30px 15px;
+            }
+
+            .footer_infor {
+                width: 45%;
+                min-width: 240px;
+            }
+        }
+
+        /* ========== MOBILE (max-width: 480px) ========== */
+        @media (max-width: 480px) {
+            .topbar {
+                width: 96%;
+                margin: 8px auto 0;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 14px;
+                gap: 12px;
+                border-radius: 8px;
+                position: relative;
+            }
+
+            .topbar .logo img {
+                width: 120px;
+            }
+
+            .menu-toggle {
+                display: block;
+                order: 2;
+            }
+
+            .navbar {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin: 0;
+                order: 5;
+                background: #fff;
+                border-radius: 10px;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+                overflow: hidden;
+            }
+
+            .navbar.show {
+                display: flex;
+            }
+
+            .navbar a {
+                padding: 14px 18px;
+                width: 100%;
+                text-align: left;
+                border-bottom: 1px solid #f0f0f0;
+                font-size: 15px;
+            }
+
+            .navbar a::before {
+                display: none;
+            }
+
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-content {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                min-width: 100%;
+                background: #f8f9fa;
+                border-radius: 0;
+            }
+
+            .dropdown-content a {
+                padding: 12px 28px;
+                font-size: 14px;
+                color: #555;
+            }
+
+            .dropdown i {
+                margin-left: auto;
+            }
+
+            .lang-flags {
+                order: 3;
+                gap: 12px;
+            }
+
+            .lang-flags img {
+                width: 26px;
+                height: 17px;
+            }
+
+            .search-type {
+                order: 4;
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .search {
+                width: 100%;
+                max-width: 100%;
+                padding: 9px 14px;
+                font-size: 15px;
+            }
+
+            .topbar i {
+                font-size: 18px;
+            }
+
+            .contact {
+                width: 96%;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .media i {
+                margin: 0 8px;
+            }
+
+            .containerr {
+                width: 96%;
+                margin-top: 30px;
+            }
+
+            .main-card {
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                margin-bottom: 60px;
+            }
+
+            .card,
+            .card-2,
+            .card-3,
+            .card-4 {
+                width: 90%;
+                max-width: 320px;
+                height: auto;
+                min-height: auto;
+            }
+
+            .card img,
+            .card-3 img,
+            .card-4 img {
+                max-height: 180px;
+                object-fit: contain;
+            }
+
+            .card-2 {
+                height: auto;
+                padding-bottom: 15px;
+            }
+
+            .wave-text span {
+                font-size: 1.5rem;
+                padding: 3px;
+            }
+
+            h2 {
+                font-size: 1.4rem !important;
+                padding: 0 10px;
+            }
+
+            .discover {
+                width: 96%;
+                flex-direction: column;
+                gap: 25px;
+                margin-bottom: 80px;
+            }
+
+            .discover-left,
+            .discover-right {
+                width: 100%;
+            }
+
+            .discover-left {
+                position: static;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .discover-left h2 {
+                font-size: 28px !important;
+                line-height: 1.3;
+            }
+
+            .discover-left p {
+                font-size: 16px !important;
+            }
+
+            .right-scroll-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 12px;
+                margin-bottom: 25px;
+            }
+
+            .right-scroll-container img {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            .right-scroll-container .text {
+                font-size: 16px;
+            }
+
+            .install {
+                width: 96%;
+                flex-direction: column;
+                align-items: center;
+                gap: 35px;
+            }
+
+            .install-process {
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .circle-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .circle-icon .bi {
+                font-size: 42px;
+            }
+
+            .install-process h2 {
+                font-size: 1.3rem;
+            }
+
+            .install-process p {
+                font-size: 15px !important;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 15px;
+                gap: 10px;
+            }
+
+            .footer_infor {
+                width: 100%;
+                max-width: 340px;
+                text-align: center;
+                padding: 15px 10px;
+            }
+
+            .footer_infor h5 {
+                margin-top: 15px;
+                margin-bottom: 15px;
+            }
+
+            .footer_infor img {
+                width: 130px;
+            }
+
+            .installment-btn {
+                padding: 12px 24px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .wave-text span {
+                font-size: 1.25rem;
+            }
+
+            .discover-left h2 {
+                font-size: 24px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="logo">
+            <img src="logo/logo 2.png" alt="LH Store">
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="navbar" id="navbarMenu">
+            <a href="home-kh.html">ទំព័រដើម</a>
+
+            <div class="dropdown">
+                <a href="mac-kh.html">កុំព្យូទ័រ <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">MacBook Air</a>
+                    <a href="">MacBook Pro</a>
+                    <a href="">iMac</a>
+                    <a href="">Mac Mini</a>
+                    <a href="">Mac Studio</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPad-kh.html">ទូរស័ព្ទ<i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPad Pro</a>
+                    <a href="">iPad Air</a>
+                    <a href="">iPad Mini</a>
+                    <a href="">iPad 11</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="iPhone-kh.html">ទូរស័ព្ទ <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">iPhone 17 Pro</a>
+                    <a href="">iPhone 17</a>
+                    <a href="">iPhone 17e</a>
+                    <a href="">សម្ភារៈ iPhone</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="watch-kh.html">នាឡិកា <i class="bi bi-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="">Apple Watch Ultra</a>
+                    <a href="">Series 11</a>
+                    <a href="">SE</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="acess-kh.html">សម្ភារ </a>
+                <div class="dropdown-content">
+                    
+                </div>
+            </div>
+            <a href="contact.html">ទំនាក់ទំនង</a>
+            <a href="#about">អំពីយើង</a>
+        </div>
+
+        <div class="lang-flags">
+            <a href="home-kh.html"><img src="images.png" alt="KH"></a>
+            <a href="index.html"><img src="images (1).png" alt="EN"></a>
+        </div>
+
+        <div class="search-type">
+            <i class="bi bi-search"></i>
+            <input class="search" type="search" placeholder="ស្វែងរក LH Store">
+        </div>
+    </div>
+
+    <div class="contact">
+        <div class="email">
+            <i class="bi bi-envelope"></i>
+            <span class="text"> ទាក់ទងមកយើងតាម mengleap662@gmail.com</span>
+        </div>
+        <div class="media">
+            <span class="text">តាមដានយើងនៅលើ </span>
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-telegram"></i>
+            <i class="bi bi-tiktok"></i>
+        </div>
+    </div>
+
+    <div class="containerr mb-5">
+        <div id="carouselExampleIndicators" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="slide/Web-Banner-iPhone-17e-Available-Now-06-scaled.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="slide/Web-BannerAvailable-Now-AirPods-Pro-3.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="logo/ipad-pro-hero-cambodia.png" class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">មុន</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">បន្ទាប់</span>
+            </button>
+        </div>
+    </div>
+
+    <h2 align="center" class="mb-5">
+        <div class="wave-container">
+            <h1 class="wave-text">
+                <span>រុករក</span><span>ហាង</span><span>Apple</span><span>ចុងក្រោយ</span><span>បំផុត</span>
+            </h1>
+        </div>
+    </h2>
+
+    <div data-aos="fade-up" data-aos-anchor-placement="center-bottom">
+        <div class="main-card">
+            <div class="card">
+                <img src="cards/iphone-17-e-10-ione-cambodia.png" alt="">
+                <h6>iPhone 17e</h6>
+                <p>ចាប់ពី $779</p>
+                <div class="card-end">ស្វែងយល់បន្ថែម ></div>
+            </div>
+            <div class="card">
+                <img src="cards/mac-book-neo-13-inch-10-ione-cambodia.png" alt="">
+                <h6>MacBook Neo 13-inch</h6>
+                <p>ចាប់ពី $779</p>
+                <div class="card-end">ស្វែងយល់បន្ថែម ></div>
+            </div>
+            <div class="card">
+                <img src="cards/ipad-air-cambodia-1.png" alt="">
+                <h6>iPad Air 13-inch (M4)</h6>
+                <p>ចាប់ពី $1079</p>
+                <div class="card-end">ស្វែងយល់បន្ថែម ></div>
+            </div>
+            <div class="card">
+                <img src="cards/apple-watch-series-11-1-cambodia.png" alt="">
+                <h6>Apple Watch Series 11</h6>
+                <p>ចាប់ពី $479</p>
+                <div class="card-end">ស្វែងយល់បន្ថែម ></div>
+            </div>
+        </div>
+    </div>
+
+    <h2 align="center" class="mb-5">ស្វែងរកសម្ភារៈដ៏ល្អឥតខ្ចោះសម្រាប់អ្នក</h2>
+    <div data-aos="fade-up" data-aos-anchor-placement="center-bottom">
+        <div class="main-card">
+            <div class="card-2">
+                <img src="cards/apple-accessories-cambodia-1.png" alt="">
+                សម្ភារៈ Apple
+            </div>
+            <div class="card-2">
+                <img src="cards/bag-sleev-accessories-cambodia.png" alt="">
+                កាបូប និង ស្លាយ
+            </div>
+            <div class="card-2">
+                <img src="cards/power-bank-accessories-cambodia.png" alt="">
+                ថ្មសាកចល័ត
+            </div>
+            <div class="card-2">
+                <img src="cards/speaker-headphone-accessories-cambodia.png" alt="">
+                ឧបករណ៍បំពងសំឡេង និង កាស
+            </div>
+            <div class="card-2">
+                <img src="cards/case-protection.png" alt="">
+                ករណី និង ការការពារ
+            </div>
+            <div class="card-2">
+                <img src="cards/cable-cambodia.png" alt="">
+                ខ្សែ និង អាដាប់ទ័រ
+            </div>
+        </div>
+    </div>
+
+    <h2 align="center" class="mb-5">រុករកផលិតផល Apple ចុងក្រោយបំផុត</h2>
+    <div data-aos="fade-up-left">
+        <div class="main-card">
+            <div class="card-4">
+                <img src="cards/iphone-air-magsafe-battery-1-ione-cambodia.png" alt="">
+                <div class="text4">
+                    <h5>iPhone Air MagSafe<br>Battery</h5>
+                    <h4>></h4>
+                </div>
+            </div>
+            <div class="card-3">
+                <img src="cards/apple-iphone-17-pro-clear-case-with-magsafe-5-cambodia.png" alt="">
+                <div class="text3">
+                    <h5>ករណី iPhone 17 Pro Max ស្អាតជាមួយ MagSafe</h5>
+                    <i class="bi bi-arrow-right-short"></i>
+                </div>
+            </div>
+            <div class="card-3">
+                <img src="cards/apple-iphone-17-pro-clear-case-with-magsafe-5-cambodia.png" alt="">
+                <div class="text3">
+                    <h5>ករណី iPhone 17 Pro Max ស្អាតជាមួយ MagSafe</h5>
+                    <i class="bi bi-arrow-right-short"></i>
+                </div>
+            </div>
+            <div class="card-4">
+                <img src="cards/airpods-pro-3-5-cambodia.png" alt="">
+                <div class="text4">
+                    <h5>AirPods Pro 3</h5>
+                    <h4>></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="discover">
+        <div class="discover-left">
+            <p style="color: grey;font-weight: bold;font-size: 20px;">ស្វែងយល់អំពីសេវាកម្មរបស់យើង</p><br><br>
+            <h2 style="color: blue;font-size: 50px;font-weight: bold;">រីករាយជាមួយអត្ថប្រយោជន៍<br>នៅហាង LH ជាច្រើន</h2>
+            <br><br>
+            <p style="color: grey;font-weight: bold;font-size: 20px;">
+                កញ្ចប់បង់រំលោះ និង Trade-In របស់យើង ផែនការធានារ៉ាប់រងឧបករណ៍ និងវគ្គបណ្តុះបណ្តាលដោយឥតគិតថ្លៃ
+                ធានាបទពិសោធន៍ល្អបំផុតសម្រាប់អតិថិជន!
+            </p>
+            <br><br>
+            <button>ស្វែងយល់បន្ថែម</button>
+        </div>
+
+        <div class="discover-right">
+            <div class="right-scroll">
+                <div class="right-scroll-container">
+                    <img src="location/ione-service-cambodia.png" alt="Image">
+                    <div class="text">
+                        <h2>ទីតាំង</h2>
+                        <p>LH សែនសុខ</p>
+                    </div>
+                    <button>បង្ហាញទីតាំង</button>
+                </div>
+                <div class="right-scroll-container">
+                    <img src="location/ione-service-cambodia.png" alt="Image">
+                    <div class="text">
+                        <h2>ទីតាំង</h2>
+                        <p>LH សេវាកម្ម</p>
+                    </div>
+                    <button>បង្ហាញទីតាំង</button>
+                </div>
+                <div class="right-scroll-container">
+                    <img src="location/ione-sothearos-cambodia.png" alt="Image">
+                    <div class="text">
+                        <h2>ទីតាំង</h2>
+                        <p>LH អ៊ីអន ២</p>
+                    </div>
+                    <button>បង្ហាញទីតាំង</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div align="center" style="margin-bottom: 100px;">
+        <h2 style="color: blue;font-size: 50px;font-weight: bold;">ដំណើរការបង់រំលោះ LH</h2>
+        <h6 style="color: grey;font-size: 20px;font-weight: bold;">
+            LH ផ្តល់ជូនសេវាបង់រំលោះជាច្រើនសម្រាប់អតិថិជន<br>ជាមួយដៃគូហិរញ្ញវត្ថុដែលគួរឱ្យទុកចិត្ត
+        </h6>
+    </div>
+
+    <div data-aos="fade-up" data-aos-anchor-placement="center-bottom">
+        <div class="install">
+            <div class="install-process">
+                <div class="circle-icon">
+                    <i class="bi bi-apple"></i>
+                </div>
+                <h2 style="color: grey;font-weight: bold;">ដាក់ស្នើសំណើ</h2>
+                <p style="color: rgba(128, 128, 128, 0.582);font-size: 20px;font-weight: bold;">
+                    ផ្ញើសំណើរបស់អ្នកមកយើង និងបញ្ជាក់ឧបករណ៍ដែលអ្នកចង់បាន។
+                </p>
+            </div>
+            <div class="install-process">
+                <div class="circle-icon">
+                    <i class="bi bi-bag-fill"></i>
+                </div>
+                <h2 style="color: grey;font-weight: bold;">ផ្តល់ឯកសារ</h2>
+                <p style="color: rgba(128, 128, 128, 0.582);font-size: 20px;font-weight: bold;">
+                    ដាក់ប័ណ្ណសម្គាល់ខ្លួន និងភស្តុតាងប្រាក់ចំណូល ($300+ ក្នុងមួយខែ)។
+                </p>
+            </div>
+            <div class="install-process">
+                <div class="circle-icon">
+                    <i class="bi bi-backpack2"></i>
+                </div>
+                <h2 style="color: grey;font-weight: bold;">ធនាគារពិនិត្យ</h2>
+                <p style="color: rgba(128, 128, 128, 0.582);font-size: 20px;font-weight: bold;">
+                    ធនាគារដៃគូរបស់យើងពិនិត្យ និងដំណើរការឯកសាររបស់អ្នក។
+                </p>
+            </div>
+            <div class="install-process">
+                <div class="circle-icon">
+                    <i class="bi bi-house"></i>
+                </div>
+                <h2 style="color: grey;font-weight: bold;">ទទួលបានការយល់ព្រម</h2>
+                <p style="color: rgba(128, 128, 128, 0.582);font-size: 20px;font-weight: bold;">
+                    បន្ទាប់ពីអនុម័ត អ្នកអាចយកឧបករណ៍សុបិន្តរបស់អ្នកទៅផ្ទះបាន!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div align="center">
+        <button class="installment-btn">អត្រាការប្រាក់បង់រំលោះ</button>
+    </div>
+
+    <footer id="about">
+        <div class="footer_infor">
+            <img src="logo/Logo.png" alt="">
+            <p>
+                LH | អ្នកចែកចាយផ្លូវការរបស់ Apple នៅកម្ពុជា
+                iOne គឺជាអ្នកចែកចាយផ្លូវការរបស់ Apple ធំជាងគេនៅកម្ពុជា ជាមួយហាងលំដាប់ខ្ពស់នៅ AEON Mall ភ្នំពេញ និង AEON
+                Mall សែនសុខ។
+                យើងបម្រើអតិថិជននៅកម្ពុជាតាំងពីឆ្នាំ ២០០៦។ ការគាំទ្របច្ចេកទេសមាននៅមជ្ឈមណ្ឌលសេវាកម្ម Apple នៅអគារ iOne HQ។
+            </p>
+            <h2 style="color: grey;font-size: 28px;font-weight: bold;">+៣០ ឆ្នាំនៃបទពិសោធន៍</h2>
+        </div>
+        <div class="footer_infor">
+            <h5>ផលិតផល Apple</h5>
+            <div><i class="fa-solid fa-laptop"></i> Mac</div>
+            <div><i class="fa-solid fa-tablet-screen-button"></i> iPad</div>
+            <div><i class="fa-solid fa-headphones"></i> Watch</div>
+            <div><i class="fa-brands fa-apple"></i> iPhone</div>
+        </div>
+        <div class="footer_infor">
+            <h5>សេវាកម្មរបស់យើង</h5>
+            <div><i class="fa-solid fa-gear"></i> មជ្ឈមណ្ឌលសេវាកម្ម</div>
+            <div><i class="fa-regular fa-money-bill-1"></i> Trade-In</div>
+            <div><i class="fa-solid fa-comments-dollar"></i> ការបង់ប្រាក់ងាយស្រួល</div>
+            <div><i class="fa-solid fa-shield-halved"></i> ផែនការការពារឧបករណ៍</div>
+            <div><i class="fa-solid fa-briefcase"></i> វគ្គបណ្តុះបណ្តាល</div>
+        </div>
+        <div class="footer_infor">
+            <h5>ទាក់ទងមកយើង</h5>
+            <div><i class="fa-solid fa-location-dot"></i> LH អ៊ីអន ២</div>
+            <div><i class="fa-solid fa-phone"></i> ០១០ ៤០ ៤៣៤៤</div>
+            <div><i class="fa-solid fa-location-dot"></i> LH សែនសុខ</div>
+            <div><i class="fa-solid fa-phone"></i> ០៩៨ ៤៣៤ ០៤៤</div>
+            <div><i class="fa-solid fa-location-dot"></i> មជ្ឈមណ្ឌលសេវាកម្ម LH</div>
+            <div><i class="fa-solid fa-phone"></i> ០១៥ ៤០៤ ៣៤៤</div>
+            <div><i class="fa-regular fa-envelope"></i> mengleap662@gmail.com</div>
+            <div>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-tiktok"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        menuToggle.addEventListener('click', function () {
+            navbarMenu.classList.toggle('show');
+            menuToggle.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!menuToggle.contains(e.target) && !navbarMenu.contains(e.target)) {
+                navbarMenu.classList.remove('show');
+                menuToggle.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
